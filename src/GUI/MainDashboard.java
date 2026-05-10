@@ -7,6 +7,7 @@ public class MainDashboard extends JFrame {
 
     JPanel sidebar, contentPanel;
     Patients patients;
+    Doctors doctors;
 
     public MainDashboard() {
         // FRAME
@@ -33,7 +34,7 @@ public class MainDashboard extends JFrame {
 
         // BUTTONS
         sidebar.add(createMenuButton("Dashboard"));
-        //patients
+        //-------------------PATIENTS----------------------//
         JButton patientsButton = createMenuButton("Patients");
 
         patientsButton.addActionListener(e -> {
@@ -53,8 +54,27 @@ public class MainDashboard extends JFrame {
         });
 
         sidebar.add(patientsButton);
-        //
-        sidebar.add(createMenuButton("Doctors"));
+        //----------------------------------------------//
+        //-----------------DOCTORS----------------------//
+        JButton doctorsButton = createMenuButton("Doctors");
+
+        doctorsButton.addActionListener(e -> {
+
+            contentPanel.removeAll();
+
+            JLabel header = new JLabel("Doctors Management");
+            header.setFont(new Font("Segoe UI", Font.BOLD, 30));
+            header.setBorder(new EmptyBorder(20,20,20,20));
+
+            contentPanel.add(header, BorderLayout.NORTH);
+            contentPanel.add(doctors, BorderLayout.CENTER);
+
+            contentPanel.revalidate();
+            contentPanel.repaint();
+
+        });
+        sidebar.add(doctorsButton);
+        //=================================================//
         sidebar.add(createMenuButton("Appointments"));
         sidebar.add(createMenuButton("Prescriptions"));
         sidebar.add(createMenuButton("Search"));
@@ -65,6 +85,7 @@ public class MainDashboard extends JFrame {
         // CONTENT PANEL
         contentPanel = new JPanel();
         patients=new Patients();
+        doctors=new Doctors();
         contentPanel.setBackground(new Color(245,245,245));
         contentPanel.setLayout(new BorderLayout());
 
