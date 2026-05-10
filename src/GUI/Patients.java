@@ -46,7 +46,8 @@ public class Patients extends JPanel{
         // ADD SAMPLE DATA
         model.addRow(new Object[]{1,"Ahmed Ali",24,"Male","01012345678","Cairo"});
         model.addRow(new Object[]{2,"Sara Mohamed",22,"Female","01198765432","Giza"});
-
+        model.addRow(new Object[]{3,"Eman Omran",20,"Female","01280431782","Alexandria"});
+        model.addRow(new Object[]{4,"Abdelrahman Mohammed",21,"male","01143761892","Marsa Matrouh"});
         add(topPanel,BorderLayout.NORTH);
         add(scrollPane,BorderLayout.CENTER);
 

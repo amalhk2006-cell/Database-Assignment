@@ -8,6 +8,7 @@ public class MainDashboard extends JFrame {
     JPanel sidebar, contentPanel;
     Patients patients;
     Doctors doctors;
+    Appointments appointments;
 
     public MainDashboard() {
         // FRAME
@@ -54,7 +55,7 @@ public class MainDashboard extends JFrame {
         });
 
         sidebar.add(patientsButton);
-        //----------------------------------------------//
+        //===============================================//
         //-----------------DOCTORS----------------------//
         JButton doctorsButton = createMenuButton("Doctors");
 
@@ -75,7 +76,27 @@ public class MainDashboard extends JFrame {
         });
         sidebar.add(doctorsButton);
         //=================================================//
-        sidebar.add(createMenuButton("Appointments"));
+        //-----------------Appointments--------------------//
+        JButton appointmentsButton = createMenuButton("Appointments");
+
+        appointmentsButton.addActionListener(e -> {
+
+            contentPanel.removeAll();
+
+            JLabel header = new JLabel("Appointments Management");
+            header.setFont(new Font("Segoe UI", Font.BOLD, 30));
+            header.setBorder(new EmptyBorder(20,20,20,20));
+
+            contentPanel.add(header, BorderLayout.NORTH);
+            contentPanel.add(appointments, BorderLayout.CENTER);
+
+            contentPanel.revalidate();
+            contentPanel.repaint();
+
+        });
+
+        sidebar.add(appointmentsButton);
+        //=================================================//
         sidebar.add(createMenuButton("Prescriptions"));
         sidebar.add(createMenuButton("Search"));
         sidebar.add(createMenuButton("Reports"));
@@ -86,6 +107,7 @@ public class MainDashboard extends JFrame {
         contentPanel = new JPanel();
         patients=new Patients();
         doctors=new Doctors();
+        appointments= new Appointments();
         contentPanel.setBackground(new Color(245,245,245));
         contentPanel.setLayout(new BorderLayout());
 
